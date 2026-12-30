@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Kader+ — Pink Blush & Ink Black Design System (Filament v3 Theme)
+   ========================================================================== */
+
+:root {
+    --kp-canvas: #FBF9FA;
+    --kp-ink-black: #181822;
+    --kp-pink-blush: #FF8FAB;
+    --kp-soft-blush: #FFD6E0;
+    --kp-blush-tint: #FFF0F3;
+    --kp-butter-yellow: #FFF0CE;
+    --kp-soft-lavender: #EFE3FF;
+    --kp-soft-mint: #DFF5EC;
+    --kp-soft-peach: #FFE8E0;
+    --kp-surface: #FFFFFF;
+    --kp-muted: #5B5B6E;
+    --kp-outline: #EFE9EC;
+    --kp-shadow: 0 10px 28px -8px rgba(24, 24, 34, 0.06);
+    --kp-shadow-dark: 0 14px 36px -10px rgba(24, 24, 34, 0.22);
+}
+
+/* Base Canvas & Typography */
+body.fi-body {
+    background-color: var(--kp-canvas) !important;
+    color: var(--kp-ink-black) !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.fi-header-heading,
+h1, h2, h3, .font-display, .font-headline {
+    font-family: 'Poppins', sans-serif !important;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Floating Ink Black Sidebar
+   ========================================================================== */
+@media (min-width: 1024px) {
+    .fi-sidebar {
+        margin: 16px 0 16px 16px !important;
+        height: calc(100vh - 32px) !important;
+        border-radius: 32px !important;
+        background-color: var(--kp-ink-black) !important;
+        box-shadow: var(--kp-shadow-dark) !important;
+        border-right: none !important;
+        overflow: hidden;
+    }
+
+    .fi-sidebar.fi-sidebar-open {
+        border-radius: 28px !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    .fi-sidebar {
+        background-color: var(--kp-ink-black) !important;
+    }
+}
+
+.fi-sidebar-header {
+    background-color: var(--kp-ink-black) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding-top: 1.15rem !important;
+    padding-bottom: 1.15rem !important;
+}
+
+.fi-sidebar-header .fi-logo {
+    color: #FFFFFF !important;
+}
+
+.fi-sidebar-nav {
+    background-color: var(--kp-ink-black) !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+}
+
+.fi-sidebar-group-label {
+    color: rgba(255, 214, 224, 0.72) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase;
+}
+
+.fi-sidebar-group-button svg {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.fi-sidebar-item-button {
+    border-radius: 9999px !important;
+    transition: all 150ms ease-out !important;
+    margin-bottom: 2px;
+}
+
+.fi-sidebar-item-button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.fi-sidebar-item-label {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-icon {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.fi-sidebar-item-active > .fi-sidebar-item-button,
+.fi-sidebar-item-active > a.fi-sidebar-item-button {
+    background-color: var(--kp-soft-blush) !important;
+    box-shadow: 0 4px 14px rgba(255, 143, 171, 0.35) !important;
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-label,
+.fi-sidebar-item-active .fi-sidebar-item-icon {
+    color: var(--kp-ink-black) !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   Topbar
+   ========================================================================== */
+.fi-topbar > nav {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+.fi-topbar .fi-avatar {
+    box-shadow: 0 0 0 2px var(--kp-pink-blush), 0 4px 14px rgba(255, 143, 171, 0.25) !important;
+}
+
+/* ==========================================================================
+   Bento Grid Dashboard Cards (Explicit CSS — Always Crisp & Pastel)
+   ========================================================================== */
+.kp-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .kp-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .kp-bento-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .kp-col-5 { grid-column: span 5 / span 5; }
+    .kp-col-4 { grid-column: span 4 / span 4; }
+    .kp-col-3 { grid-column: span 3 / span 3; }
+}
+
+.kp-bento-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.kp-bento-card:hover {
+    transform: translateY(-3px);
+}
+
+.kp-bento-deco {
+    position: absolute;
+    right: -24px;
+    top: -24px;
+    width: 110px;
+    height: 110px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+.kp-card-blush {
+    background: linear-gradient(135deg, #FFD6E0 0%, #FFE5EC 100%);
+    color: #181822;
+    box-shadow: 0 12px 28px -8px rgba(255, 143, 171, 0.28);
+}
+
+.kp-card-butter {
+    background: linear-gradient(135deg, #FFF0CE 0%, #FFF7E2 100%);
+    color: #181822;
+    box-shadow: 0 12px 28px -8px rgba(255, 201, 60, 0.18);
+}
+
+.kp-card-lavender {
+    background: linear-gradient(135deg, #EFE3FF 0%, #F7F0FF 100%);
+    color: #181822;
+    box-shadow: 0 12px 28px -8px rgba(201, 169, 233, 0.24);
+}
+
+.kp-card-blush-tint {
+    background: linear-gradient(135deg, #FFF0F3 0%, #FFFFFF 100%);
+    color: #181822;
+    border: 1px solid #FADCE4;
+    box-shadow: 0 10px 24px -8px rgba(255, 143, 171, 0.15);
+}
+
+.kp-card-peach {
+    background: linear-gradient(135deg, #FFE8E0 0%, #FFF4F0 100%);
+    color: #181822;
+    box-shadow: 0 12px 28px -8px rgba(255, 181, 167, 0.22);
+}
+
+.kp-card-mint {
+    background: linear-gradient(135deg, #DFF5EC 0%, #ECFBF4 100%);
+    color: #181822;
+    box-shadow: 0 12px 28px -8px rgba(141, 228, 175, 0.24);
+}
+
+.kp-bento-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #181822;
+}
+
+.kp-bento-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #181822;
+    opacity: 0.82;
+}
+
+.kp-pill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 0.3rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #181822;
+    box-shadow: 0 2px 8px rgba(24, 24, 34, 0.05);
+}
+
+/* ==========================================================================
+   Cards, Sections, Charts & Modals
+   ========================================================================== */
+.fi-section,
+.fi-wi-chart,
+.fi-fo-tabs,
+.fi-modal-window {
+    background-color: var(--kp-surface) !important;
+    border-radius: 28px !important;
+    border: 1px solid var(--kp-outline) !important;
+    box-shadow: var(--kp-shadow) !important;
+}
+
+.fi-section-header {
+    border-bottom-color: var(--kp-outline) !important;
+}
+
+/* ==========================================================================
+   Tables — Soft Blush & Clean Rounded Styling
+   ========================================================================== */
+.fi-ta-ctn {
+    background-color: var(--kp-surface) !important;
+    border-radius: 28px !important;
+    border: 1px solid var(--kp-outline) !important;
+    box-shadow: var(--kp-shadow) !important;
+    overflow: hidden !important;
+}
+
+.fi-ta-header-ctn {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #F6ECEF !important;
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Search & Filter Toolbar */
+.fi-ta-search-field .fi-input-wrp {
+    border-radius: 9999px !important;
+    background-color: #FFF7F9 !important;
+    border: 1px solid #F5DCE3 !important;
+    padding-left: 0.5rem !important;
+}
+
+/* Table Header Row (Soft Blush Tint) */
+.fi-ta-table thead tr {
+    background-color: #FFF0F3 !important;
+}
+
+.fi-ta-header-cell {
+    padding-top: 0.95rem !important;
+    padding-bottom: 0.95rem !important;
+}
+
+.fi-ta-header-cell-label {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    color: #181822 !important;
+}
+
+/* Table Body Rows */
+.fi-ta-table tbody {
+    divide-color: #FAF2F5 !important;
+}
+
+.fi-ta-row {
+    transition: background-color 140ms ease-out !important;
+}
+
+.fi-ta-row:hover {
+    background-color: #FFF8FA !important;
+}
+
+.fi-ta-cell {
+    padding-top: 0.85rem !important;
+    padding-bottom: 0.85rem !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.875rem !important;
+    color: #181822 !important;
+}
+
+/* Action Icon Buttons in Table */
+.fi-ta-actions .fi-icon-btn {
+    border-radius: 9999px !important;
+    background-color: #FFF5F7 !important;
+    transition: transform 140ms ease-out, background-color 140ms ease-out !important;
+}
+
+.fi-ta-actions .fi-icon-btn:hover {
+    background-color: #FFD6E0 !important;
+    transform: scale(1.08);
+}
+
+/* Pagination */
+.fi-pagination {
+    background-color: #FFFFFF !important;
+    border-top: 1px solid #F6ECEF !important;
+    padding: 0.85rem 1.25rem !important;
+}
+
+.fi-pagination-item-button {
+    border-radius: 9999px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+.fi-pagination-item-active .fi-pagination-item-button {
+    background-color: #181822 !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   Tabs & Filter Pills
+   ========================================================================== */
+.fi-tabs {
+    border-radius: 9999px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--kp-outline) !important;
+    padding: 0.35rem !important;
+    box-shadow: 0 4px 14px rgba(24, 24, 34, 0.04) !important;
+}
+
+.fi-tabs-item {
+    border-radius: 9999px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+.fi-tabs-item-active {
+    background-color: var(--kp-soft-blush) !important;
+    color: var(--kp-ink-black) !important;
+}
+
+/* ==========================================================================
+   Buttons (Ink Black Primary Pill & Cute Blush Secondary)
+   ========================================================================== */
+.fi-btn {
+    border-radius: 9999px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+
+.fi-btn:hover {
+    transform: translateY(-1px);
+}
+
+.fi-btn-color-primary {
+    background-color: var(--kp-ink-black) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 20px -6px rgba(24, 24, 34, 0.3) !important;
+}
+
+.fi-btn-color-primary:hover {
+    background-color: #262636 !important;
+}
+
+/* ==========================================================================
+   Inputs & Select
+   ========================================================================== */
+.fi-input-wrp {
+    border-radius: 16px !important;
+    border-color: var(--kp-outline) !important;
+    box-shadow: 0 2px 8px rgba(24, 24, 34, 0.03) !important;
+}
+
+.fi-input-wrp:focus-within {
+    box-shadow: 0 0 0 2px var(--kp-pink-blush) !important;
+}
+
+/* Badges */
+.fi-badge {
+    border-radius: 9999px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+}
